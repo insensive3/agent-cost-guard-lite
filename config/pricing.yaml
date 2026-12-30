@@ -1,0 +1,47 @@
+# Agent Cost Guard Lite (MIT) — Basic 3-Tier Model Routing & Pricing Configuration
+
+tiers:
+  light:
+    description: "Classification, extraction, formatting, short Q&A"
+    primary: "gpt-4o-mini"
+    fallback: "gemini-2.5-flash"
+    max_prompt_chars: 1200
+  standard:
+    description: "General coding, summarization, structured analysis"
+    primary: "gemini-2.5-flash"
+    fallback: "gpt-4o-mini"
+    max_prompt_chars: 8000
+  frontier:
+    description: "Deep reasoning, architecture design, multi-step debugging"
+    primary: "gpt-4o"
+    fallback: "gemini-2.5-flash"
+    trigger_keywords:
+      - "architecture"
+      - "security audit"
+      - "root cause"
+      - "refactor"
+      - "架构"
+      - "根因"
+      - "重构"
+
+models:
+  gpt-4o-mini:
+    base_url: "https://api.openai.com/v1"
+    api_key_env: "OPENAI_API_KEY"
+    input_per_1m_usd: 0.15
+    cached_input_per_1m_usd: 0.075
+    output_per_1m_usd: 0.60
+
+  gpt-4o:
+    base_url: "https://api.openai.com/v1"
+    api_key_env: "OPENAI_API_KEY"
+    input_per_1m_usd: 2.50
+    cached_input_per_1m_usd: 1.25
+    output_per_1m_usd: 10.00
+
+  gemini-2.5-flash:
+    base_url: "https://generativelanguage.googleapis.com/v1beta/openai"
+    api_key_env: "GEMINI_API_KEY"
+    input_per_1m_usd: 0.15
+    cached_input_per_1m_usd: 0.0375
+    output_per_1m_usd: 0.60
